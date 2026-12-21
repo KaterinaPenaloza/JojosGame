@@ -13,8 +13,27 @@ class Combat:
     def execute_turn(self):
         attacker, defender = self.attacker.name, self.defender.name
         result = self.attacker.attack(self.defender)
+        self.attacker.end_turn()
+        self.attacker.tick_effects()
         self.attacker, self.defender = self.defender, self.attacker
         return attacker, defender, result
+
+    def execute_special(self):
+        attacker, defender = self.attacker.name, self.defender.name
+        result = self.attacker.use_special(self.defender)
+        self.attacker.tick_effects()
+        self.attacker, self.defender = self.defender, self.attacker
+        return attacker, defender, result
+
+    def start_turn(self):
+        return self.attacker.start_turn()
+
+    def attacker_is_stunned(self):
+        return self.attacker.is_stunned()
+
+    def skip_turn(self):
+        self.attacker.tick_effects()
+        self.attacker, self.defender = self.defender, self.attacker
 
     def surrender(self):
         self.surrendered = self.attacker
